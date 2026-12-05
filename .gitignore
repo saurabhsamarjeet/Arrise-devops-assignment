@@ -1,0 +1,49 @@
+# ─── Terraform local state ────────────────────────────────────────────────────
+# Never commit local state files — they can contain sensitive values in plaintext.
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+
+# State lock info left behind by interrupted runs
+.terraform.tfstate.lock.info
+
+# ─── Terraform working directories ───────────────────────────────────────────
+# Downloaded provider binaries — large, OS-specific, re-downloadable via init.
+.terraform/
+
+# ─── Variable files that may hold secrets ────────────────────────────────────
+# *.tfvars can contain AWS keys, passwords, etc.
+*.tfvars
+*.tfvars.json
+
+# Exception: the example/template file is safe to commit
+!example.tfvars
+
+# ─── Terraform plan files ────────────────────────────────────────────────────
+# Binary plan files can embed sensitive data from the provider.
+*.tfplan
+*.plan
+
+# ─── Crash and override files ────────────────────────────────────────────────
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ─── OS junk ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editor directories ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ─── NOTE: .terraform.lock.hcl is intentionally NOT ignored ──────────────────
+# Lock files pin provider versions and should be committed so everyone on the
+# team uses the same provider binary. Do not add .terraform.lock.hcl here.
